@@ -1,0 +1,9 @@
+numpy
+opencv-contrib-python
+scipy
+scikit-image
+matplotlib
+pandas
+jupyter
+tqdm
+pytest
