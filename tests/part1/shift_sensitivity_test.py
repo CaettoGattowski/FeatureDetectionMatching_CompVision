@@ -15,7 +15,7 @@ image = np.array(Image.fromarray(image).resize((128, 128)))
 # shift image by one pixel in x and y
 image_shifted = shift_image(image, 1, 1)
 
-# downsample wthhout Gaussian filtering pre shift
+# downsample without Gaussian filtering pre shift
 downsampled_no_filter_pre_shift = image[::2, ::2]
 
 # downsample without Gaussian filtering post shift
