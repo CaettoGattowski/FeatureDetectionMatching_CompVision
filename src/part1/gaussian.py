@@ -13,15 +13,27 @@ def create_gaussian_kernel(size, sigma):
     return kernel
 
 def apply_gaussian_filter(image, kernel):
-    # mode constant = pixels outside the image are assumed to be 0
-    # mode reflect = pixels outside the image are reflected
-    # cval = 0.0 means that the outer area is considered to have a luminosity of 0.0 (black)
-    filtered_image = ndimage.convolve(image, kernel, mode='reflect')
-    return filtered_image
 
-def downsample_by_two(image, kernel):
-    filtered_image = apply_gaussian_filter(image, kernel)
-    # Downsample the image by taking every second pixel in both dimensions
-    downsampled_image = filtered_image[::2, ::2]
-    return downsampled_image
+    # get image and kernel dimensions
+    image_height, image_width = image.shape
+    kernel_height, kernel_width = kernel.shape
+
+    # calculate the padding sizes
+    pad_h = kernel_height // 2
+    pad_w = kernel_width // 2
+
+    # reflect image boundaries | this add a padding on the borders of the image so that we can apply the kernel to the edges of the image without losing information
+    padded_image = np.pad(image, ((pad_h, pad_h), (pad_w, pad_w)), mode='symmetric')
+
+    # output image
+    filtered_image = np.zeros((image_height, image_width), dtype=np.float32)
+    # slide kernel over the image
+    for i in range(image_height):
+        for j in range(image_width):
+            # extract the local neighbourhood | extract a region of the padded image to the current pixel location
+            region = padded_image[i:i + kernel_height, j:j + kernel_width]
+            # multiplication and sum 
+            filtered_image[i, j] = np.sum(region * kernel)
+
+    return filtered_image
 
