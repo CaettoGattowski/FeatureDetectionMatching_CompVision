@@ -10,7 +10,7 @@ from src.part2.matching import match_descriptors
 # load grayscale image
 image1 = cv.imread("data/original/part2/wanttobeapilot.png",cv.IMREAD_GRAYSCALE)
 
-# shift image by 2 pixels
+# shift image by 30 pixels
 image2 = shift_image(image1, 30, 30)
 
 # extract SIFT features
@@ -23,7 +23,7 @@ matches = match_descriptors(desc1, desc2)
 # convert our matches to OpenCV DMatch objects
 cv_matches = [cv.DMatch(_queryIdx=int(i), _trainIdx=int(j), _distance=float(np.linalg.norm(desc1[i] - desc2[j]))) for i, j in matches]
 
-# Draw first 10 matches
+# Draw first 50 matches
 image3 = cv.drawMatches(image1, kp1, image2, kp2, cv_matches[:50], None, flags=cv.DrawMatchesFlags_NOT_DRAW_SINGLE_POINTS)
 
 # Print information
