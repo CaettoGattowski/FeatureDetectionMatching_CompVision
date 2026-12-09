@@ -1,5 +1,7 @@
 from src.part2.dataset import load_sequences
 from src.part2.retrieval import select_scenes, extract_scene_features, rank_images, evaluate_retrieval
+from src.part2.visualisation import plot_resampling_results
+from src.part2.qualitative import generate_qualitative_results
 
 sequences = load_sequences()
 selected = select_scenes(sequences)
@@ -24,3 +26,16 @@ results = evaluate_retrieval(all_images)
 print("\nRetrieval evaluation:")
 for category, precision in results.items():
     print(f"{category}: {precision:.4f} ({precision * 100:.2f}%)")
+
+# generate baseline retrieval figures
+baseline_results = {
+    "Baseline": {
+        "illumination": results["illumination"],
+        "viewpoint": results["viewpoint"],
+        "overall": results["overall"],
+        "average_matches": 0
+    }
+}
+
+plot_resampling_results(baseline_results, filename_prefix="baseline")
+generate_qualitative_results(selected, all_images)

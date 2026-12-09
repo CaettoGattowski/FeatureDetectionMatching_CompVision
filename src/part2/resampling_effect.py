@@ -1,24 +1,42 @@
 
 from src.part1.downsample import downsample_by_two
 from src.part1.gaussian import create_gaussian_kernel, apply_gaussian_filter
+from src.part1.upsample import upsample_nearest, upsample_bilinear
+from src.part1.shift import shift_image
 from src.part2.features import extract_features
 from src.part2.matching import match_descriptors
 
 
-def transform_sequences(selected_scenes, use_filter=False):
+def transform_sequences(selected_scenes, downsample=False, use_filter=False, use_nearest=False, use_bilinear=False, use_shift=False):
     transformed_scenes = []
 
     kernel = create_gaussian_kernel(5, 1.0)
+    x_shift = 1
+    y_shift = 1
 
     for scene in selected_scenes:
         transformed_images = []
 
         for image in scene["images"]:
 
-            if use_filter:
-                transformed_image = downsample_by_two(image, kernel)
-            else:
-                transformed_image = image[::2, ::2]
+            #downsample check
+            if downsample:
+                if use_filter:
+                    transformed_image = downsample_by_two(image, kernel)
+                else:
+                    transformed_image = image[::2, ::2]
+            
+            # upsample check
+            elif use_nearest:
+                transformed_image = upsample_nearest(image)
+
+            elif use_bilinear:
+                transformed_image = upsample_bilinear(image)
+            
+            # shift check
+            elif use_shift:
+                transformed_image = shift_image(image, x_shift, y_shift)
+
 
             transformed_images.append(transformed_image)
 
