@@ -7,8 +7,9 @@ def compute_gradients(image):
 
     image = image.astype(np.float32)
 
+    # sobel has factors with total scaling factor 8, hence why we divide by 8.0 so that the size of the gradients gets reduced
     Ix = ndimage.sobel(image, axis=1, mode="reflect") / 8.0
-    Iy = ndimage.sobel(iamge, axis=0, mode="reflect") / 8.0
+    Iy = ndimage.sobel(image, axis=0, mode="reflect") / 8.0
 
     return Ix, Iy
 
