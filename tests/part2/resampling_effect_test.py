@@ -1,4 +1,3 @@
-
 from src.part2.dataset import load_sequences
 from src.part2.retrieval import select_scenes
 from src.part2.resampling_effect import transform_sequences, extract_transformed_features, evaluate_cross_retrieval

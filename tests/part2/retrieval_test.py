@@ -33,7 +33,6 @@ baseline_results = {
         "illumination": results["illumination"],
         "viewpoint": results["viewpoint"],
         "overall": results["overall"],
-        "average_matches": 0
     }
 }
 
