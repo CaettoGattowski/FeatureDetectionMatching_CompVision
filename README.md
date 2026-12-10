@@ -2,7 +2,7 @@
 
 ## Overview
 
-SOS THIS PROJECT serves as the first assignment(soon to add the 2nd assignment inside as well) for the class of Advanced Computer Vision which is in my first semester of the master's degree with title: Digital Media and Computational Intelligence.
+SOS THIS PROJECT serves as the first assignment for the class of Advanced Computer Vision which is in my first semester of the master's degree with title: Digital Media and Computational Intelligence.
 
 This project implements and evaluates image feature detection and matching techniques under different image transformations.
 
